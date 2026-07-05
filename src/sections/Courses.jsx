@@ -635,7 +635,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
         
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold flex items-center justify-center gap-3 tracking-tight mb-4">
-            <span>🎓</span> Training & <span className="text-[#E31E24]">Courses</span>
+            <span>🎓</span><span className="text-[#E31E24]">Courses</span>
           </h2>
           <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-normal">
             Select an academy division block below to reveal nested professional syllabus tracks.
