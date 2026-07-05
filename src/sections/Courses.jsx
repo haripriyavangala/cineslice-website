@@ -32,7 +32,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       items: [
         {
           id: "graphic-design",
-          name: "Graphic Design",
+          name: "Graphic Design Masterclass",
           level: "Beginner Level",
           duration: "4 Weeks Duration",
           emoji: "🎨",
@@ -40,114 +40,160 @@ export default function Courses({ activeCategory, setActiveCategory }) {
           desc: "Master the art of visual communication and design thinking. Learn to create stunning graphics, brands, and visual content.",
           learn: ["Design Principles & Elements", "Typography & Color Theory", "Layout & Composition", "Branding Basics", "Poster & Banner Design", "Social Media Creatives", "Logo Design", "Real-world Design Projects"],
           tools: [{ name: "Canva", emoji: "🎨" }, { name: "Photoshop", emoji: "Ps" }, { name: "Illustrator", emoji: "Ai" }, { name: "Figma", emoji: "❖" }],
-          projects: ["Logo Design", "Brand Identity Kit", "Instagram Post Design", "Poster Design", "Business Card Design", "Packaging Design", "Portfolio Project", "Landing Page Design"],
-          careers: ["Graphic Designer", "Brand Designer", "Social Media Designer", "UI Designer", "Creative Executive", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
-        },
-        {
-          id: "branding",
-          name: "Branding",
-          level: "Beginner Level",
-          duration: "5 Weeks Duration",
-          emoji: "🏷️",
-          mode: "Live Online Classes",
-          desc: "Learn to build strong brand identities that connect with audiences, communicate values, and build trust.",
-          learn: ["Branding Fundamentals", "Brand Strategy", "Brand Identity Design", "Logo & Symbol Design", "Typography for Brands", "Color Psychology", "Brand Guidelines", "Real-world Branding Projects"],
-          tools: [{ name: "Canva", emoji: "🎨" }, { name: "Photoshop", emoji: "Ps" }, { name: "Illustrator", emoji: "Ai" }, { name: "Figma", emoji: "❖" }],
-          projects: ["Brand Style Guide", "Corporate Identity", "Stationery Kit", "Brand Deck Presentation"],
-          careers: ["Brand Designer", "Logo Designer", "Identity Designer", "Creative Director", "Marketing Designer", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
+          projects: ["Logo Design", "Brand Identity Kit", "Instagram Post Design", "Poster Design"],
+          careers: ["Graphic Designer", "Brand Designer", "Freelancer"],
+          audience: ["Students", "Beginners", "Professionals"],
+          highlights: ["Live Classes", "Portfolio Development", "Mentor Support", "Placement Assistance"]
         },
         {
           id: "ui-ux-design",
-          name: "UI/UX Design",
+          name: "UI/UX Product Design",
           level: "Intermediate Level",
           duration: "6 Weeks Duration",
           emoji: "📱",
           mode: "Live Online Classes",
           desc: "Design beautiful, user-friendly mobile and web interfaces and create great user experiences through prototyping.",
-          learn: ["User Research & Analysis", "Wireframing & Prototyping", "UI Design Principles", "UX Design Principles", "Interaction Design", "Design Thinking Process", "Usability Testing", "Real-world UX/UI Projects"],
-          tools: [{ name: "Figma", emoji: "❖" }, { name: "Adobe XD", emoji: "Xd" }, { name: "Photoshop", emoji: "Ps" }, { name: "Illustrator", emoji: "Ai" }],
-          projects: ["Mobile App UI", "Web Dashboard Design", "E-commerce Interface", "Landing Page UI"],
-          careers: ["UI Designer", "UX Designer", "Product Designer", "Interaction Designer", "UX Researcher", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
-        },
-        {
-          id: "canva-masterclass",
-          name: "Canva Masterclass",
-          level: "Beginner Level",
-          duration: "3 Weeks Duration",
-          emoji: "✨",
-          mode: "Live Online Classes",
-          desc: "Design anything with Canva like a pro. From social media posts and animations to high-converting presentations.",
-          learn: ["Canva Basics", "Social Media Graphics", "Presentation Design", "Poster & Flyer Design", "Brand Kit in Canva", "Templates & Elements", "Video & Animation", "Real-world Graphic Projects"],
-          tools: [{ name: "Canva", emoji: "🎨" }],
-          projects: ["Instagram Grid", "YouTube Thumbnail", "Presentation Presentation", "E-book Layout"],
-          careers: ["Social Media Manager", "Content Creator", "Canva Designer", "Virtual Assistant", "Visual Marketer", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
-        },
-        {
-          id: "photoshop-essentials",
-          name: "Photoshop Essentials",
-          level: "Intermediate Level",
-          duration: "6 Weeks Duration",
-          emoji: "🎨",
-          mode: "Live Online Classes",
-          desc: "Master photo editing, retouching, multi-layer asset manipulation, and creative composition pipelines.",
-          learn: ["Photoshop Basics", "Photo Editing & Retouching", "Layers & Masks", "Color Correction", "Manipulation Techniques", "Text & Typography", "Composite Design", "Real-world Photoshop Projects"],
-          tools: [{ name: "Photoshop", emoji: "Ps" }],
-          projects: ["Photo Manipulation", "Movie Poster", "Digital Art Assets", "Product Mockup"],
-          careers: ["Photo Editor", "Graphic Designer", "Creative Designer", "Digital Artist", "Retoucher", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
-        },
-        {
-          id: "illustrator-essentials",
-          name: "Illustrator Essentials",
-          level: "Intermediate Level",
-          duration: "6 Weeks Duration",
-          emoji: "📐",
-          mode: "Live Online Classes",
-          desc: "Create clean vector graphics, logos, beautiful illustrations, and professional print/digital designs.",
-          learn: ["Illustrator Basics", "Shapes & Paths", "Logo Design Techniques", "Typography in Illustrator", "Vector Illustration", "Color & Gradients", "Icon Design", "Real-world Illustrator Projects"],
-          tools: [{ name: "Illustrator", emoji: "Ai" }],
-          projects: ["Vector Illustration", "Custom Typography", "Business Logo Set", "Infographic Design"],
-          careers: ["Vector Illustrator", "Illustrator Artist", "Logo Designer", "Brand Designer", "Print Production", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
-        },
-        {
-          id: "figma-for-designers",
-          name: "Figma for Designers",
-          level: "Intermediate Level",
-          duration: "4 Weeks Duration",
-          emoji: "❖",
-          mode: "Live Online Classes",
-          desc: "Design, prototype, and collaborate on modern web and mobile application UI frameworks inside Figma.",
-          learn: ["Figma Basics", "Auto Layout", "Components & Variants", "Prototyping", "Dashboard Design", "Collaboration", "Real-world Figma Projects", "Design Systems"],
-          tools: [{ name: "Figma", emoji: "❖" }],
-          projects: ["Mobile App Design", "SaaS Dashboard UI", "Portfolio Site Setup", "Landing Page Component"],
-          careers: ["UI Designer", "UX Designer", "Product Designer", "Web Designer", "Dashboard UI Architect", "Freelancer"],
-          audience: ["Students", "Job Seekers", "Freelancers", "Entrepreneurs", "Beginners", "Professionals"],
-          highlights: ["Live Interactive Classes", "Portfolio Development", "Practical Assignments", "Mentor Support", "Real Client Projects", "Placement Assistance", "Recorded Sessions", "Lifetime Community Access"]
+          learn: ["User Research & Analysis", "Wireframing & Prototyping", "UI Design Principles", "UX Design Principles"],
+          tools: [{ name: "Figma", emoji: "❖" }, { name: "Adobe XD", emoji: "Xd" }],
+          projects: ["Mobile App UI", "Web Dashboard Design"],
+          careers: ["UI Designer", "UX Designer", "Product Designer"],
+          audience: ["Students", "Job Seekers", "Professionals"],
+          highlights: ["Live Interactive Classes", "Practical Assignments", "Mentor Support"]
         }
       ]
     },
-    video: { title: "Video Production", heroDesc: "Dive into world-class post-production loops.", items: [] },
-    webdev: { title: "Web Development", heroDesc: "Engineered for creators wanting to ship scalable applications.", items: [] },
-    ai: { title: "AI & Productivity", heroDesc: "Leverage generative machine modeling interfaces.", items: [] },
-    marketing: { title: "Digital Marketing", heroDesc: "Deconstruct system algorithms to generate organic velocity.", items: [] },
-    startup: { title: "Startup & Freelancing", heroDesc: "Convert creative capability into corporate legal entities.", items: [] }
+    video: {
+      title: "Video Production",
+      subtitle: "Our Video & Audio Courses",
+      heroTitle: "Edit. Render. Captivate.",
+      heroDesc: "Dive into world-class post-production loops. From cutting-edge social edits to high-fidelity audio design frameworks.",
+      emoji: "🎬",
+      bgGlow: "from-orange-500/10 to-transparent",
+      items: [
+        {
+          id: "video-editing",
+          name: "Advanced Video Editing",
+          level: "Beginner to Pro",
+          duration: "5 Weeks Duration",
+          emoji: "✂️",
+          mode: "Live Online Classes",
+          desc: "Learn high-end video storytelling, transitions, dynamic pacing, color grading, and professional timeline assembly.",
+          learn: ["Timeline Orchestration", "Multi-cam Editing", "Color Grading Matrices", "Sound Design Dynamics"],
+          tools: [{ name: "Premiere Pro", emoji: "Pr" }, { name: "DaVinci Resolve", emoji: "🎨" }],
+          projects: ["Cinematic Short Film", "High-Retention Reel"],
+          careers: ["Video Editor", "Content Creator", "YouTube Post Architect"],
+          audience: ["Content Creators", "Vloggers", "Aspiring Filmmakers"],
+          highlights: ["Project-based Training", "Footage Assets Provided", "1-on-1 Feedback Loops"]
+        }
+      ]
+    },
+    webdev: {
+      title: "Web Development",
+      subtitle: "Our Coding Tracks",
+      heroTitle: "Code. Compile. Deploy.",
+      heroDesc: "Engineered for creators wanting to ship scalable applications. Build responsive modern storefronts from raw logic blocks up to deployment.",
+      emoji: "💻",
+      bgGlow: "from-sky-500/10 to-transparent",
+      items: [
+        {
+          id: "fullstack-next",
+          name: "Full-Stack Web Architect",
+          level: "Intermediate Level",
+          duration: "8 Weeks Duration",
+          emoji: "⚡",
+          mode: "Live Online Classes",
+          desc: "Build highly responsive web platforms utilizing modern reactive interface loops and relational database mechanics.",
+          learn: ["Component Architecture", "State Infrastructure", "API Route Provisioning", "Database Modeling"],
+          tools: [{ name: "React / Next.js", emoji: "⚛️" }, { name: "Tailwind CSS", emoji: "🎨" }],
+          projects: ["SaaS Product Portal", "E-Commerce System Storefront"],
+          careers: ["Frontend Engineer", "Full-Stack Web Dev", "UI Technical Specialist"],
+          audience: ["Computer Science Students", "Tech Transitioners"],
+          highlights: ["Live Project Deployments", "Codebase Code Audits", "Interview Blueprint Preps"]
+        }
+      ]
+    },
+    ai: {
+      title: "AI & Productivity",
+      subtitle: "Our AI Accelerators",
+      heroTitle: "Automate. Prompt. Scale.",
+      heroDesc: "Leverage generative machine modeling interfaces to amplify human output pipelines. Build operational systems with modern API models.",
+      emoji: "🤖",
+      bgGlow: "from-emerald-500/10 to-transparent",
+      items: [
+        {
+          id: "ai-workflows",
+          name: "Generative AI Workflows",
+          level: "All Skill Levels",
+          duration: "3 Weeks Duration",
+          emoji: "🧠",
+          mode: "Live Online Classes",
+          desc: "Integrate advanced generative models directly inside corporate business, marketing, and creative production workflows.",
+          learn: ["Prompt Engineering Matrices", "Autonomous Automation Funnels", "Custom GPT Agents Pipeline"],
+          tools: [{ name: "ChatGPT Plus", emoji: "🤖" }, { name: "Midjourney", emoji: "🖼️" }, { name: "Make.com", emoji: "⚡" }],
+          projects: ["Automated Enterprise Funnel", "Content Asset Engine"],
+          careers: ["AI Automation Consultant", "Operations Specialist"],
+          audience: ["Business Owners", "Freelancers", "Marketing Executives"],
+          highlights: ["Practical Workflows", "API Token Resource Access", "Automation Blueprint Swaps"]
+        }
+      ]
+    },
+    marketing: {
+      title: "Digital Marketing",
+      subtitle: "Our Growth Frameworks",
+      heroTitle: "Reach. Engage. Convert.",
+      heroDesc: "Deconstruct system algorithms to generate organic velocity across global platform layers. Master retention formulas and growth funnels.",
+      emoji: "📈",
+      bgGlow: "from-purple-500/10 to-transparent",
+      items: [
+        {
+          id: "growth-marketing",
+          name: "Performance & Growth Marketing",
+          level: "Beginner Friendly",
+          duration: "4 Weeks Duration",
+          emoji: "🎯",
+          mode: "Live Online Classes",
+          desc: "Master system advertising layers to convert traffic into qualified customers, leads, and high-retention transactions.",
+          learn: ["Paid Ad Optimization Loops", "SEO Architecture", "Conversion Funnel Systems"],
+          tools: [{ name: "Meta Ads Manager", emoji: "📱" }, { name: "Google Analytics", emoji: "📊" }],
+          projects: ["Active Ad Campaign Strategy", "Landing Page Audit Matrix"],
+          careers: ["Performance Marketer", "Growth Strategist"],
+          audience: ["Entrepreneurs", "Marketing Specialists"],
+          highlights: ["Real Ad Budgets Dissections", "Analytical Dashboard Frameworks"]
+        }
+      ]
+    },
+    startup: {
+      title: "Startup & Freelancing",
+      subtitle: "Our Venture Frameworks",
+      heroTitle: "Monetize. Pitch. Scale.",
+      heroDesc: "Convert creative capability into corporate legal entities. Master client discovery channels, value pricing engines, and high-ticket pipeline structures.",
+      emoji: "🚀",
+      bgGlow: "from-yellow-500/10 to-transparent",
+      items: [
+        {
+          id: "freelance-agency",
+          name: "Freelance Agency Accelerator",
+          level: "All Skill Levels",
+          duration: "4 Weeks Duration",
+          emoji: "💼",
+          mode: "Live Online Classes",
+          desc: "Package your skills into premium structural tiers, hook high-paying accounts, and manage structural client relationships.",
+          learn: ["Inbound Client Funnel Filters", "Value-Based Contracts Frameworks", "Cold Outreach Protocols"],
+          tools: [{ name: "LinkedIn Premium", emoji: "👔" }, { name: "Notion Enterprise", emoji: "📓" }],
+          projects: ["Premium Agency Brand Deck", "System Proposal Proposal Layout"],
+          careers: ["Agency Founder", "High-Ticket Freelancer"],
+          audience: ["Creators", "Designers", "Developers Looking to Scale"],
+          highlights: ["Live Proposal Breakdowns", "Contract Agreements Library Access"]
+        }
+      ]
+    }
   };
 
+  // Fixed mapping block: reads dynamic value categories from parent blocks precisely to resolve image_3a01e5.png
   const categoryList = Object.entries(categories).map(([key, value]) => ({
     id: key,
     title: value.title,
-    emoji: value.emoji || "🎓",
+    emoji: value.emoji,
     desc: value.heroDesc.substring(0, 85) + "..."
   }));
 
@@ -161,10 +207,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
-    
-    // Formspree / Web3Forms Form Submission Simulation Handler (Can wire active actions endpoint directly here)
     try {
-      // Future deployment payment gateway components inject location hook
       console.log("Captured Data Sheet Target Submissions (Cineslice1@gmail.com):", formData);
       setIsSubmitted(true);
     } catch (err) {
@@ -230,8 +273,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               <button onClick={returnToCoursesGrid} className="hover:text-white flex items-center gap-1">⬅ Back to all Courses</button>
               <span className="text-gray-700">|</span>
               <button onClick={returnToAcademySection} className="hover:text-white flex items-center gap-1">⬅ Back to all {currentAcademy.title} Courses</button>
-              <span className="text-gray-700">|</span>
-              <button onClick={returnToCoursesGrid} className="hover:text-white flex items-center gap-1">⬅ Back to Home</button>
             </div>
 
             {/* Dual Content Master Sheet Column Wrapper Grid Body */}
@@ -243,7 +284,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                 {/* Header Information Card Banner Sheet */}
                 <div className="bg-[#111926]/40 border border-gray-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
                   <span className="inline-block bg-[#E31E24]/10 text-[#E31E24] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-md border border-[#E31E24]/20 mb-4">
-                    • {activeCategory}
+                    • {currentAcademy.title} Academy
                   </span>
                   <h1 className="text-3xl sm:text-5xl font-black text-white mb-4 tracking-tight leading-none">
                     {subData.name}
@@ -313,18 +354,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </div>
                 </div>
 
-                {/* Section Block Matrix: Eligibility Audience Filter Blocks */}
-                <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4">Who can join?</h3>
-                  <div className="flex flex-wrap gap-2">
-                    {subData.audience.map((aud, idx) => (
-                      <span key={idx} className="bg-[#161F30] border border-gray-800 text-gray-300 text-xs font-semibold px-4 py-1.5 rounded-full">
-                        {aud}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
                 {/* Section Block Matrix: Core Course Highlights Multi-columns Checklist Grid */}
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-white mb-4">Course highlights</h3>
@@ -340,7 +369,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
               </div>
 
-              {/* RIGHT MASTER COLUMN SIDEBAR BLOCK: TRANSACTION AND PRICING ANCHOR TICKET SHEET */}
+              {/* RIGHT MASTER COLUMN SIDEBAR BLOCK */}
               <div className="space-y-6 lg:sticky lg:top-28">
                 <div className="bg-[#111926]/70 border-2 border-gray-800 rounded-2xl p-6 shadow-2xl">
                   <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">Course Fee</span>
@@ -357,8 +386,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     <li className="flex items-center gap-2">✔ <span className="text-gray-400">Lifetime access to course content</span></li>
                     <li className="flex items-center gap-2">✔ <span className="text-gray-400">Hands-on projects</span></li>
                     <li className="flex items-center gap-2">✔ <span className="text-gray-400">Certificate of completion</span></li>
-                    <li className="flex items-center gap-2">✔ <span className="text-gray-400">Mentor support</span></li>
-                    <li className="flex items-center gap-2">✔ <span className="text-gray-400">Placement assistance</span></li>
                   </ul>
 
                   {/* ENROLL TRIGGER BUTTON */}
@@ -369,7 +396,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     Enroll Now ➔
                   </button>
                   
-                  {/* SUPPORT ASSISTANCE AND HELP CHANNELS */}
+                  {/* HELPFUL CONTACT ROUTING */}
                   <p className="text-[10px] text-center text-gray-500 font-medium">
                     Have questions? <a href="tel:9392916626" className="text-[#E31E24] underline">Contact us</a>
                   </p>
@@ -383,7 +410,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </div>
                 </div>
 
-                {/* CLEAN SINGLE WHATSAPP ACTION COMPONENT HUB PANEL */}
+                {/* CLEAN SINGLE WHATSAPP SUPPORT ASSET CHANNEL */}
                 <div className="bg-[#111926]/30 border border-gray-800/60 rounded-xl p-4 space-y-2 text-xs">
                   <h4 className="font-bold text-white mb-1">Need Help?</h4>
                   <p className="text-gray-500 text-[11px] leading-tight mb-3">Talk to our professional creative course advisors right now.</p>
@@ -402,23 +429,14 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
           </div>
 
-          {/* ==========================================
-              POPUP OVERLAY MODAL FORM HOOK COMPONENT
-             ========================================== */}
+          {/* POPUP OVERLAY MODAL FORM */}
           {isModalOpen && (
-            <div className="fixed inset-0 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 z-5xl overflow-y-auto">
+            <div className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-[999] overflow-y-auto">
               <div className="bg-[#0F172A] border border-gray-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
                 
-                {/* Close Button Anchor Icon */}
-                <button 
-                  onClick={closeAndResetModal} 
-                  className="absolute top-4 right-4 text-gray-500 hover:text-white text-lg transition-colors font-bold"
-                >
-                  ✕
-                </button>
+                <button onClick={closeAndResetModal} className="absolute top-4 right-4 text-gray-500 hover:text-white text-lg font-bold">✕</button>
 
                 {!isSubmitted ? (
-                  // LAYER A: REGISTRATION ENTRY FIELD LAYOUT SHEET
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black text-white mb-1">Enroll in {subData.name}</h2>
                     <p className="text-gray-500 text-xs mb-6">Please submit your info framework to activate student records processing.</p>
@@ -427,39 +445,39 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     <form onSubmit={handleFormSubmit} className="space-y-4 text-xs">
                       <div>
                         <label className="block font-bold text-gray-400 mb-1">Full Name *</label>
-                        <input type="text" name="fullName" required value={formData.fullName} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="John Doe" />
+                        <input type="text" name="fullName" required value={formData.fullName} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="John Doe" />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">Email *</label>
-                          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="name@domain.com" />
+                          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="name@domain.com" />
                         </div>
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">Phone Number *</label>
-                          <input type="tel" name="phone" required value={formData.phone} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="9392916626" />
+                          <input type="text" name="phone" required value={formData.phone} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="9392916626" />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">City *</label>
-                          <input type="text" name="city" required value={formData.city} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="Hyderabad" />
+                          <input type="text" name="city" required value={formData.city} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="Hyderabad" />
                         </div>
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">College / Company</label>
-                          <input type="text" name="collegeCompany" value={formData.collegeCompany} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="Institution name" />
+                          <input type="text" name="collegeCompany" value={formData.collegeCompany} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="Institution/Company name" />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">Highest Qualification</label>
-                          <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors" placeholder="B.Tech / Degree / MBA" />
+                          <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="B.Tech / Degree / MBA" />
                         </div>
                         <div>
                           <label className="block font-bold text-gray-400 mb-1">Preferred Batch</label>
-                          <select name="preferredBatch" value={formData.preferredBatch} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors">
+                          <select name="preferredBatch" value={formData.preferredBatch} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none text-gray-300">
                             <option value="15 July 2026">15 July 2026 (Live Regular)</option>
                             <option value="August Batch">Upcoming August Batch</option>
                           </select>
@@ -468,22 +486,20 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
                       <div>
                         <label className="block font-bold text-gray-400 mb-1">Message (Optional)</label>
-                        <textarea name="message" rows="2" value={formData.message} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none transition-colors resize-none" placeholder="Any specific learning goals?" />
+                        <textarea name="message" rows="2" value={formData.message} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none resize-none" placeholder="Any specific targets?" />
                       </div>
 
                       <div className="flex items-center gap-2 pt-2">
                         <input type="checkbox" id="agreeUpdates" name="agreeUpdates" checked={formData.agreeUpdates} onChange={handleInputChange} className="accent-[#E31E24] w-4 h-4 cursor-pointer" />
-                        <label htmlFor="agreeUpdates" className="text-gray-400 font-medium select-none cursor-pointer">I agree to receive course updates and training alerts</label>
+                        <label htmlFor="agreeUpdates" className="text-gray-400 font-medium cursor-pointer select-none">I agree to receive course updates and training alerts</label>
                       </div>
 
-                      {/* PAYMENT ROUTING FRAMEWORK HOOK ATTACH POINT IN FUTURE */}
                       <button type="submit" className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-200 mt-4">
                         Proceed to Registration ➔
                       </button>
                     </form>
                   </div>
                 ) : (
-                  // LAYER B: SCREEN SHEET - THANK YOU RESPONSIVE CONFIRMATION LAYOUT
                   <div className="text-center py-8 space-y-6">
                     <div className="text-5xl">🎉</div>
                     <h2 className="text-2xl font-black text-white tracking-tight">Thank You!</h2>
@@ -496,7 +512,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                         href={`https://wa.me/9392916626?text=Hi%20Cineslice,%20I%20just%20registered%20for%20the%20${encodeURIComponent(subData.name)}%20course.`}
                         target="_blank" 
                         rel="noreferrer"
-                        className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-200"
+                        className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl text-center block"
                       >
                         Chat on WhatsApp
                       </a>
@@ -611,7 +627,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   }
 
   // ==========================================
-  // VIEW 1: LANDING CATALOG STATE BLOCK (DEFAULT HOME GRID)
+  // VIEW 1: LANDING CATALOG CATALOG (DEFAULT LAYER)
   // ==========================================
   return (
     <section id="courses" className="py-24 bg-[#0B1320] text-white">
