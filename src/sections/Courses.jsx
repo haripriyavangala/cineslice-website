@@ -1,14 +1,13 @@
 import React, { useState } from 'react';
 
 export default function Courses({ activeCategory, setActiveCategory }) {
-  // Navigation & detailed layout state structures
   const [activeSubCourse, setActiveSubCourse] = useState(null);
   
-  // Modal State Variables
+  // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  // Enrollment Form Values Hook State
+  // Enrollment Form State
   const [formData, setFormData] = useState({
     fullName: '',
     email: '',
@@ -28,7 +27,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Design. Create. Inspire.",
       heroDesc: "Master the art of visual communication and design thinking. Build stunning visuals, creative identities and user experiences that stand out.",
       emoji: "🎨",
-      bgGlow: "from-pink-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-pink-500 to-[#E31E24]",
+      badge: "Visual & UI",
+      glowColor: "hover:border-[#E31E24] hover:shadow-red-500/20",
       items: [
         {
           id: "graphic-design",
@@ -68,7 +69,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Edit. Render. Captivate.",
       heroDesc: "Dive into world-class post-production loops. From cutting-edge social edits to high-fidelity audio design frameworks.",
       emoji: "🎬",
-      bgGlow: "from-orange-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-amber-500 to-orange-600",
+      badge: "Media & Post",
+      glowColor: "hover:border-orange-500 hover:shadow-orange-500/20",
       items: [
         {
           id: "video-editing",
@@ -93,7 +96,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Code. Compile. Deploy.",
       heroDesc: "Engineered for creators wanting to ship scalable applications. Build responsive modern storefronts from raw logic blocks up to deployment.",
       emoji: "💻",
-      bgGlow: "from-sky-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-cyan-500 to-blue-600",
+      badge: "Full-Stack & Code",
+      glowColor: "hover:border-blue-500 hover:shadow-blue-500/20",
       items: [
         {
           id: "fullstack-next",
@@ -118,7 +123,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Automate. Prompt. Scale.",
       heroDesc: "Leverage generative machine modeling interfaces to amplify human output pipelines. Build operational systems with modern API models.",
       emoji: "🤖",
-      bgGlow: "from-emerald-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-emerald-500 to-teal-600",
+      badge: "GenAI & Automation",
+      glowColor: "hover:border-emerald-500 hover:shadow-emerald-500/20",
       items: [
         {
           id: "ai-workflows",
@@ -143,7 +150,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Reach. Engage. Convert.",
       heroDesc: "Deconstruct system algorithms to generate organic velocity across global platform layers. Master retention formulas and growth funnels.",
       emoji: "📈",
-      bgGlow: "from-purple-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-purple-500 to-indigo-600",
+      badge: "Growth & Ads",
+      glowColor: "hover:border-purple-500 hover:shadow-purple-500/20",
       items: [
         {
           id: "growth-marketing",
@@ -168,7 +177,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Monetize. Pitch. Scale.",
       heroDesc: "Convert creative capability into corporate legal entities. Master client discovery channels, value pricing engines, and high-ticket pipeline structures.",
       emoji: "🚀",
-      bgGlow: "from-yellow-500/10 to-transparent",
+      iconBg: "bg-gradient-to-br from-fuchsia-500 to-pink-600",
+      badge: "Business & Scale",
+      glowColor: "hover:border-pink-500 hover:shadow-pink-500/20",
       items: [
         {
           id: "freelance-agency",
@@ -180,7 +191,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
           desc: "Package your skills into premium structural tiers, hook high-paying accounts, and manage structural client relationships.",
           learn: ["Inbound Client Funnel Filters", "Value-Based Contracts Frameworks", "Cold Outreach Protocols"],
           tools: [{ name: "LinkedIn Premium", emoji: "👔" }, { name: "Notion Enterprise", emoji: "📓" }],
-          projects: ["Premium Agency Brand Deck", "System Proposal Proposal Layout"],
+          projects: ["Premium Agency Brand Deck", "System Proposal Layout"],
           careers: ["Agency Founder", "High-Ticket Freelancer"],
           audience: ["Creators", "Designers", "Developers Looking to Scale"],
           highlights: ["Live Proposal Breakdowns", "Contract Agreements Library Access"]
@@ -189,11 +200,13 @@ export default function Courses({ activeCategory, setActiveCategory }) {
     }
   };
 
-  // Fixed mapping block: reads dynamic value categories from parent blocks precisely to resolve image_3a01e5.png
   const categoryList = Object.entries(categories).map(([key, value]) => ({
     id: key,
     title: value.title,
     emoji: value.emoji,
+    iconBg: value.iconBg,
+    badge: value.badge,
+    glowColor: value.glowColor,
     desc: value.heroDesc.substring(0, 85) + "..."
   }));
 
@@ -208,10 +221,10 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   const handleFormSubmit = async (e) => {
     e.preventDefault();
     try {
-      console.log("Captured Data Sheet Target Submissions (Cineslice1@gmail.com):", formData);
+      console.log("Captured Submission (Target: Cineslice1@gmail.com):", formData);
       setIsSubmitted(true);
     } catch (err) {
-      console.error("Form transmission failed", err);
+      console.error("Form submission failed", err);
     }
   };
 
@@ -246,7 +259,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   };
 
   // ==========================================
-  // VIEW 3: INDIVIDUAL SUB-COURSE DETAILED INFOSHEET PAGE
+  // VIEW 3: SUB-COURSE DETAILED PAGE
   // ==========================================
   if (activeCategory && activeSubCourse) {
     const currentAcademy = categories[activeCategory];
@@ -254,61 +267,53 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
     if (subData) {
       return (
-        <section className="py-12 bg-[#0B1320] text-white min-h-screen pt-28">
+        <section className="py-12 bg-white text-slate-900 min-h-screen pt-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            {/* Extended Multi-tier Breadcrumbs Navigation Row */}
-            <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
-              <button onClick={returnToCoursesGrid} className="hover:text-white transition-colors">Home</button>
+            <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Home</button>
               <span>➔</span>
-              <button onClick={returnToCoursesGrid} className="hover:text-white transition-colors">Courses</button>
+              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Courses</button>
               <span>➔</span>
               <button onClick={returnToAcademySection} className="hover:text-[#E31E24] transition-colors">{currentAcademy.title}</button>
               <span>➔</span>
               <span className="text-[#E31E24]">{subData.name}</span>
             </div>
 
-            {/* Quick Action Navigation Return Headers Bar Component Row */}
-            <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-gray-400 mb-8 border-b border-gray-800/60 pb-4">
-              <button onClick={returnToCoursesGrid} className="hover:text-white flex items-center gap-1">⬅ Back to all Courses</button>
-              <span className="text-gray-700">|</span>
-              <button onClick={returnToAcademySection} className="hover:text-white flex items-center gap-1">⬅ Back to all {currentAcademy.title} Courses</button>
+            <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500 mb-8 border-b border-slate-200 pb-4">
+              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 flex items-center gap-1">⬅ Back to all Courses</button>
+              <span className="text-slate-300">|</span>
+              <button onClick={returnToAcademySection} className="hover:text-slate-900 flex items-center gap-1">⬅ Back to all {currentAcademy.title} Courses</button>
             </div>
 
-            {/* Dual Content Master Sheet Column Wrapper Grid Body */}
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
-              
-              {/* LEFT MASTER SHEET FRAME */}
               <div className="lg:col-span-2 space-y-10">
-                
-                {/* Header Information Card Banner Sheet */}
-                <div className="bg-[#111926]/40 border border-gray-800/80 rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+                <div className="bg-slate-50 border border-slate-300 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-md">
                   <span className="inline-block bg-[#E31E24]/10 text-[#E31E24] text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-md border border-[#E31E24]/20 mb-4">
                     • {currentAcademy.title} Academy
                   </span>
-                  <h1 className="text-3xl sm:text-5xl font-black text-white mb-4 tracking-tight leading-none">
+                  <h1 className="text-3xl sm:text-5xl font-black text-slate-900 mb-4 tracking-tight leading-none">
                     {subData.name}
                   </h1>
-                  <p className="text-gray-400 text-sm leading-relaxed mb-6">
+                  <p className="text-slate-600 text-sm leading-relaxed mb-6">
                     {subData.desc}
                   </p>
 
-                  <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-gray-400">
-                    <span className="flex items-center gap-1.5 bg-[#161F30] px-3 py-1.5 rounded-lg border border-gray-800">👤 {subData.level}</span>
-                    <span className="flex items-center gap-1.5 bg-[#161F30] px-3 py-1.5 rounded-lg border border-gray-800">🕒 {subData.duration}</span>
-                    <span className="flex items-center gap-1.5 bg-[#161F30] px-3 py-1.5 rounded-lg border border-gray-800">💻 {subData.mode}</span>
-                    <span className="flex items-center gap-1.5 bg-[#161F30] px-3 py-1.5 rounded-lg border border-gray-800">📜 Certificate Included</span>
+                  <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
+                    <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">👤 {subData.level}</span>
+                    <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">🕒 {subData.duration}</span>
+                    <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">💻 {subData.mode}</span>
+                    <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">📜 Certificate Included</span>
                   </div>
                 </div>
 
-                {/* Section Block Matrix: What You'll Learn Elements */}
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4 flex items-center gap-2">
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4 flex items-center gap-2">
                     <span className="text-[#E31E24]">✓</span> What you'll learn
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {subData.learn.map((item, idx) => (
-                      <div key={idx} className="flex items-start gap-2.5 text-xs text-gray-300 bg-[#111926]/20 p-3 rounded-xl border border-gray-800/40">
+                      <div key={idx} className="flex items-start gap-2.5 text-xs text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
                         <span className="text-[#E31E24] font-bold mt-0.5">✓</span>
                         <span>{item}</span>
                       </div>
@@ -316,12 +321,11 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </div>
                 </div>
 
-                {/* Section Block Matrix: Tools Architecture Framework Row */}
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4">Tools you'll master</h3>
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Tools you'll master</h3>
                   <div className="flex flex-wrap gap-3">
                     {subData.tools.map((tool, idx) => (
-                      <div key={idx} className="flex items-center gap-2 bg-[#161F30] border border-gray-800 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-inner">
+                      <div key={idx} className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-5 py-3 text-sm font-bold text-slate-800 shadow-sm">
                         <span className="text-[#E31E24] font-extrabold">{tool.emoji}</span>
                         <span>{tool.name}</span>
                       </div>
@@ -329,37 +333,34 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </div>
                 </div>
 
-                {/* Section Block Matrix: Projects Map Block Elements Grid */}
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4">Projects you'll build</h3>
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Projects you'll build</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     {subData.projects.map((proj, idx) => (
-                      <div key={idx} className="bg-[#111926]/40 border border-gray-800/60 p-4 rounded-xl text-center flex flex-col items-center justify-center min-h-[90px]">
+                      <div key={idx} className="bg-slate-50 border border-slate-200 p-4 rounded-xl text-center flex flex-col items-center justify-center min-h-[90px]">
                         <span className="text-base mb-1">📁</span>
-                        <span className="text-[11px] font-bold tracking-tight text-gray-300 leading-tight">{proj}</span>
+                        <span className="text-[11px] font-bold tracking-tight text-slate-700 leading-tight">{proj}</span>
                       </div>
                     ))}
                   </div>
                 </div>
 
-                {/* Section Block Matrix: Career Framework Allocation Columns Row */}
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4">Career opportunities</h3>
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Career opportunities</h3>
                   <div className="flex flex-wrap gap-2">
                     {subData.careers.map((career, idx) => (
-                      <span key={idx} className="bg-[#111926]/60 border border-gray-800 text-gray-400 font-medium text-xs px-3 py-1.5 rounded-lg">
+                      <span key={idx} className="bg-slate-100 border border-slate-200 text-slate-700 font-medium text-xs px-3 py-1.5 rounded-lg">
                         {career}
                       </span>
                     ))}
                   </div>
                 </div>
 
-                {/* Section Block Matrix: Core Course Highlights Multi-columns Checklist Grid */}
                 <div>
-                  <h3 className="text-lg font-black tracking-tight text-white mb-4">Course highlights</h3>
+                  <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Course highlights</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
                     {subData.highlights.map((high, idx) => (
-                      <div key={idx} className="flex items-center gap-2 text-[11px] font-bold text-gray-400 bg-[#111926]/20 p-2.5 rounded-xl border border-gray-800/40">
+                      <div key={idx} className="flex items-center gap-2 text-[11px] font-bold text-slate-600 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#E31E24] block shrink-0" />
                         <span>{high}</span>
                       </div>
@@ -369,56 +370,52 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
               </div>
 
-              {/* RIGHT MASTER COLUMN SIDEBAR BLOCK */}
               <div className="space-y-6 lg:sticky lg:top-28">
-                <div className="bg-[#111926]/70 border-2 border-gray-800 rounded-2xl p-6 shadow-2xl">
-                  <span className="text-xs font-bold text-gray-400 uppercase tracking-wider block mb-1">Course Fee</span>
+                <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xl">
+                  <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Course Fee</span>
                   
                   <div className="flex items-baseline gap-3 mb-4">
-                    <span className="text-3xl font-black text-white">₹2,999</span>
-                    <span className="text-sm font-medium text-gray-500 line-through">₹4,999</span>
-                    <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded-md">
+                    <span className="text-3xl font-black text-slate-900">₹2,999</span>
+                    <span className="text-sm font-medium text-slate-400 line-through">₹4,999</span>
+                    <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-50 text-emerald-600 border border-emerald-200 px-2 py-0.5 rounded-md">
                       40% OFF
                     </span>
                   </div>
 
-                  <ul className="space-y-2.5 text-xs text-gray-300 font-medium border-t border-gray-800/80 pt-4 mb-6">
-                    <li className="flex items-center gap-2">✔ <span className="text-gray-400">Lifetime access to course content</span></li>
-                    <li className="flex items-center gap-2">✔ <span className="text-gray-400">Hands-on projects</span></li>
-                    <li className="flex items-center gap-2">✔ <span className="text-gray-400">Certificate of completion</span></li>
+                  <ul className="space-y-2.5 text-xs text-slate-600 font-medium border-t border-slate-100 pt-4 mb-6">
+                    <li className="flex items-center gap-2">✔ <span className="text-slate-700">Lifetime access to course content</span></li>
+                    <li className="flex items-center gap-2">✔ <span className="text-slate-700">Hands-on projects</span></li>
+                    <li className="flex items-center gap-2">✔ <span className="text-slate-700">Certificate of completion</span></li>
                   </ul>
 
-                  {/* ENROLL TRIGGER BUTTON */}
                   <button 
                     onClick={() => setIsModalOpen(true)}
-                    className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-sm rounded-xl transition-all duration-300 shadow-lg shadow-[#E31E24]/10 tracking-wide uppercase mb-3"
+                    className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-sm rounded-xl transition-all duration-300 shadow-lg shadow-[#E31E24]/20 tracking-wide uppercase mb-3"
                   >
                     Enroll Now ➔
                   </button>
                   
-                  {/* HELPFUL CONTACT ROUTING */}
-                  <p className="text-[10px] text-center text-gray-500 font-medium">
+                  <p className="text-[10px] text-center text-slate-500 font-medium">
                     Have questions? <a href="tel:9392916626" className="text-[#E31E24] underline">Contact us</a>
                   </p>
 
-                  <div className="mt-6 border-t border-gray-800/80 pt-4 space-y-3 text-xs">
-                    <div className="flex justify-between items-center"><span className="text-gray-500 font-medium">Duration</span><span className="text-gray-300 font-bold">4 Weeks</span></div>
-                    <div className="flex justify-between items-center"><span className="text-gray-500 font-medium">Language</span><span className="text-gray-300 font-bold">English + Telugu</span></div>
-                    <div className="flex justify-between items-center"><span className="text-gray-500 font-medium">Certificate</span><span className="text-gray-300 font-bold">Included</span></div>
-                    <div className="flex justify-between items-center"><span className="text-gray-500 font-medium">Next Batch</span><span className="text-gray-300 font-bold text-[#E31E24]">15 July 2026</span></div>
-                    <div className="flex justify-between items-center"><span className="text-gray-500 font-medium">Seats Left</span><span className="text-emerald-400 font-black">18 Seats</span></div>
+                  <div className="mt-6 border-t border-slate-100 pt-4 space-y-3 text-xs">
+                    <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Duration</span><span className="text-slate-800 font-bold">4 Weeks</span></div>
+                    <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Language</span><span className="text-slate-800 font-bold">English + Telugu</span></div>
+                    <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Certificate</span><span className="text-slate-800 font-bold">Included</span></div>
+                    <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Next Batch</span><span className="text-[#E31E24] font-bold">15 July 2026</span></div>
+                    <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Seats Left</span><span className="text-emerald-600 font-black">18 Seats</span></div>
                   </div>
                 </div>
 
-                {/* CLEAN SINGLE WHATSAPP SUPPORT ASSET CHANNEL */}
-                <div className="bg-[#111926]/30 border border-gray-800/60 rounded-xl p-4 space-y-2 text-xs">
-                  <h4 className="font-bold text-white mb-1">Need Help?</h4>
-                  <p className="text-gray-500 text-[11px] leading-tight mb-3">Talk to our professional creative course advisors right now.</p>
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
+                  <h4 className="font-bold text-slate-900 mb-1">Need Help?</h4>
+                  <p className="text-slate-500 text-[11px] leading-tight mb-3">Talk to our professional creative course advisors right now.</p>
                   <a 
                     href="https://wa.me/9392916626" 
                     target="_blank" 
                     rel="noreferrer" 
-                    className="w-full block py-2.5 bg-emerald-600/10 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/20 hover:border-transparent text-center font-bold rounded-lg transition-all duration-200"
+                    className="w-full block py-2.5 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-transparent text-center font-bold rounded-lg transition-all duration-200"
                   >
                     WhatsApp Support Channel
                   </a>
@@ -429,55 +426,55 @@ export default function Courses({ activeCategory, setActiveCategory }) {
 
           </div>
 
-          {/* POPUP OVERLAY MODAL FORM */}
+          {/* LIGHT MODAL POPUP */}
           {isModalOpen && (
-            <div className="fixed inset-0 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 z-[999] overflow-y-auto">
-              <div className="bg-[#0F172A] border border-gray-800 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
+            <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-[999] overflow-y-auto">
+              <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
                 
-                <button onClick={closeAndResetModal} className="absolute top-4 right-4 text-gray-500 hover:text-white text-lg font-bold">✕</button>
+                <button onClick={closeAndResetModal} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
 
                 {!isSubmitted ? (
                   <div>
-                    <h2 className="text-xl sm:text-2xl font-black text-white mb-1">Enroll in {subData.name}</h2>
-                    <p className="text-gray-500 text-xs mb-6">Please submit your info framework to activate student records processing.</p>
-                    <hr className="border-gray-800 my-4" />
+                    <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-1">Enroll in {subData.name}</h2>
+                    <p className="text-slate-500 text-xs mb-6">Please submit your info framework to activate student records processing.</p>
+                    <hr className="border-slate-200 my-4" />
 
                     <form onSubmit={handleFormSubmit} className="space-y-4 text-xs">
                       <div>
-                        <label className="block font-bold text-gray-400 mb-1">Full Name *</label>
-                        <input type="text" name="fullName" required value={formData.fullName} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="John Doe" />
+                        <label className="block font-bold text-slate-700 mb-1">Full Name *</label>
+                        <input type="text" name="fullName" required value={formData.fullName} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="John Doe" />
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block font-bold text-gray-400 mb-1">Email *</label>
-                          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="name@domain.com" />
+                          <label className="block font-bold text-slate-700 mb-1">Email *</label>
+                          <input type="email" name="email" required value={formData.email} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="name@domain.com" />
                         </div>
                         <div>
-                          <label className="block font-bold text-gray-400 mb-1">Phone Number *</label>
-                          <input type="text" name="phone" required value={formData.phone} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="9392916626" />
-                        </div>
-                      </div>
-
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div>
-                          <label className="block font-bold text-gray-400 mb-1">City *</label>
-                          <input type="text" name="city" required value={formData.city} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="Hyderabad" />
-                        </div>
-                        <div>
-                          <label className="block font-bold text-gray-400 mb-1">College / Company</label>
-                          <input type="text" name="collegeCompany" value={formData.collegeCompany} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="Institution/Company name" />
+                          <label className="block font-bold text-slate-700 mb-1">Phone Number *</label>
+                          <input type="text" name="phone" required value={formData.phone} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="9392916626" />
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
-                          <label className="block font-bold text-gray-400 mb-1">Highest Qualification</label>
-                          <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none" placeholder="B.Tech / Degree / MBA" />
+                          <label className="block font-bold text-slate-700 mb-1">City *</label>
+                          <input type="text" name="city" required value={formData.city} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="Hyderabad" />
                         </div>
                         <div>
-                          <label className="block font-bold text-gray-400 mb-1">Preferred Batch</label>
-                          <select name="preferredBatch" value={formData.preferredBatch} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none text-gray-300">
+                          <label className="block font-bold text-slate-700 mb-1">College / Company</label>
+                          <input type="text" name="collegeCompany" value={formData.collegeCompany} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="Institution/Company name" />
+                        </div>
+                      </div>
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                          <label className="block font-bold text-slate-700 mb-1">Highest Qualification</label>
+                          <input type="text" name="qualification" value={formData.qualification} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="B.Tech / Degree / MBA" />
+                        </div>
+                        <div>
+                          <label className="block font-bold text-slate-700 mb-1">Preferred Batch</label>
+                          <select name="preferredBatch" value={formData.preferredBatch} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none">
                             <option value="15 July 2026">15 July 2026 (Live Regular)</option>
                             <option value="August Batch">Upcoming August Batch</option>
                           </select>
@@ -485,16 +482,16 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                       </div>
 
                       <div>
-                        <label className="block font-bold text-gray-400 mb-1">Message (Optional)</label>
-                        <textarea name="message" rows="2" value={formData.message} onChange={handleInputChange} className="w-full bg-[#161F30] border border-gray-800 focus:border-[#E31E24] rounded-lg p-3 text-white outline-none resize-none" placeholder="Any specific targets?" />
+                        <label className="block font-bold text-slate-700 mb-1">Message (Optional)</label>
+                        <textarea name="message" rows="2" value={formData.message} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none resize-none" placeholder="Any specific targets?" />
                       </div>
 
                       <div className="flex items-center gap-2 pt-2">
                         <input type="checkbox" id="agreeUpdates" name="agreeUpdates" checked={formData.agreeUpdates} onChange={handleInputChange} className="accent-[#E31E24] w-4 h-4 cursor-pointer" />
-                        <label htmlFor="agreeUpdates" className="text-gray-400 font-medium cursor-pointer select-none">I agree to receive course updates and training alerts</label>
+                        <label htmlFor="agreeUpdates" className="text-slate-600 font-medium cursor-pointer select-none">I agree to receive course updates and training alerts</label>
                       </div>
 
-                      <button type="submit" className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-200 mt-4">
+                      <button type="submit" className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-200 mt-4 shadow-md">
                         Proceed to Registration ➔
                       </button>
                     </form>
@@ -502,9 +499,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                 ) : (
                   <div className="text-center py-8 space-y-6">
                     <div className="text-5xl">🎉</div>
-                    <h2 className="text-2xl font-black text-white tracking-tight">Thank You!</h2>
-                    <p className="text-gray-400 text-sm max-w-xs mx-auto leading-relaxed">
-                      Your registration framework record has been safely logged. Our professional advisor will contact you within 24 hours.
+                    <h2 className="text-2xl font-black text-slate-900 tracking-tight">Thank You!</h2>
+                    <p className="text-slate-600 text-sm max-w-xs mx-auto leading-relaxed">
+                      Your registration record has been received. Our professional advisor will contact you within 24 hours.
                     </p>
                     
                     <div className="flex flex-col gap-2 pt-4 max-w-xs mx-auto">
@@ -512,7 +509,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                         href={`https://wa.me/9392916626?text=Hi%20Cineslice,%20I%20just%20registered%20for%20the%20${encodeURIComponent(subData.name)}%20course.`}
                         target="_blank" 
                         rel="noreferrer"
-                        className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl text-center block"
+                        className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs uppercase tracking-wider rounded-xl text-center block shadow-md"
                       >
                         Chat on WhatsApp
                       </a>
@@ -521,7 +518,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                           closeAndResetModal();
                           returnToCoursesGrid();
                         }}
-                        className="w-full py-3 bg-[#161F30] hover:bg-[#1f2b42] text-gray-300 font-bold text-xs uppercase tracking-wider rounded-xl border border-gray-800 transition-all duration-200"
+                        className="w-full py-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs uppercase tracking-wider rounded-xl border border-slate-200 transition-all duration-200"
                       >
                         Back to Courses
                       </button>
@@ -539,36 +536,36 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   }
 
   // ==========================================
-  // VIEW 2: ISOLATED SUB-ACADEMY LIST VIEW PAGE
+  // VIEW 2: SUB-ACADEMY LIST
   // ==========================================
   if (activeCategory && categories[activeCategory]) {
     const current = categories[activeCategory];
     return (
-      <section className="py-12 bg-[#0B1320] text-white min-h-screen pt-28">
+      <section className="py-12 bg-white text-slate-900 min-h-screen pt-28">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="mb-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gray-500">
-            <button onClick={returnToCoursesGrid} className="hover:text-white transition-colors">Home</button>
+          <div className="mb-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Home</button>
             <span>➔</span>
             <span className="text-[#E31E24]">{current.title} Academy</span>
           </div>
 
-          <div className={`bg-gradient-to-br ${current.bgGlow} border border-gray-800/80 rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-20 shadow-2xl`}>
+          <div className="bg-slate-50 border border-slate-300 rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16 shadow-md">
             <div className="max-w-2xl">
-              <span className="inline-block bg-[#161F30] text-gray-300 font-bold text-xs px-4 py-1.5 rounded-full border border-gray-800 tracking-wide mb-4">
+              <span className="inline-block bg-white text-slate-700 font-bold text-xs px-4 py-1.5 rounded-full border border-slate-200 tracking-wide mb-4 shadow-sm">
                 {current.emoji} Academy Block
               </span>
-              <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight text-white leading-none">
+              <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight text-slate-900 leading-none">
                 {current.heroTitle}
               </h1>
-              <p className="text-gray-400 text-sm md:text-base leading-relaxed font-normal">
+              <p className="text-slate-600 text-sm md:text-base leading-relaxed font-normal">
                 {current.heroDesc}
               </p>
             </div>
           </div>
 
           <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-white">
+            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
               Our <span className="text-[#E31E24]">{current.title}</span> Courses
             </h2>
           </div>
@@ -577,23 +574,23 @@ export default function Courses({ activeCategory, setActiveCategory }) {
             {current.items.map((sub, index) => (
               <div 
                 key={index} 
-                className="bg-[#111926]/40 border border-gray-800/60 rounded-2xl p-6 flex flex-col justify-between min-h-[260px] relative transition-all duration-300 hover:border-gray-200/80 hover:shadow-[0_0_20px_rgba(255,255,255,0.1)] group"
+                className="bg-slate-50 border border-slate-300 rounded-2xl p-6 flex flex-col justify-between min-h-[260px] relative transition-all duration-300 hover:border-[#E31E24] hover:shadow-xl group shadow-sm"
               >
                 <div>
-                  <div className="w-14 h-14 bg-[#161F30] border border-gray-800 rounded-xl flex items-center justify-center text-2xl mb-5 shadow-inner">
+                  <div className="w-14 h-14 bg-white border border-slate-200 rounded-xl flex items-center justify-center text-2xl mb-5 shadow-sm">
                     {sub.emoji}
                   </div>
-                  <h3 className="text-lg font-bold text-white mb-2 leading-tight group-hover:text-[#E31E24] transition-colors">
+                  <h3 className="text-lg font-bold text-slate-900 mb-2 leading-tight group-hover:text-[#E31E24] transition-colors">
                     {sub.name}
                   </h3>
                 </div>
 
                 <div>
                   <div className="flex items-center gap-2 mb-4">
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2.5 py-0.5 rounded-md">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-md">
                       • {sub.level.split(' ')[0]}
                     </span>
-                    <span className="text-[10px] font-medium text-gray-500">
+                    <span className="text-[10px] font-medium text-slate-500">
                       {sub.duration.split(' ')[0]} Wks
                     </span>
                   </div>
@@ -603,7 +600,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                       setActiveSubCourse(sub.id);
                       window.scrollTo({ top: 0, behavior: 'instant' });
                     }}
-                    className="w-full text-center py-2 bg-[#161F30] hover:bg-[#E31E24] border border-gray-800 hover:border-transparent text-gray-300 hover:text-white text-xs font-bold rounded-xl transition-all duration-300"
+                    className="w-full text-center py-2 bg-white hover:bg-[#E31E24] border border-slate-200 hover:border-transparent text-slate-700 hover:text-white text-xs font-bold rounded-xl transition-all duration-300 shadow-sm"
                   >
                     View Details ➔
                   </button>
@@ -615,7 +612,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
           <div className="mt-16 text-center">
             <button 
               onClick={returnToCoursesGrid}
-              className="text-xs font-bold text-gray-500 hover:text-white border-b border-dashed border-gray-700 hover:border-white pb-1 transition-all duration-200"
+              className="text-xs font-bold text-slate-500 hover:text-slate-900 border-b border-dashed border-slate-400 hover:border-slate-900 pb-1 transition-all duration-200"
             >
               ⬅ Back to all Courses
             </button>
@@ -627,17 +624,17 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   }
 
   // ==========================================
-  // VIEW 1: LANDING CATALOG CATALOG (DEFAULT LAYER)
+  // VIEW 1: ENHANCED LANDING CATALOG GRID
   // ==========================================
   return (
-    <section id="courses" className="py-24 bg-[#0B1320] text-white">
+    <section id="courses" className="py-24 bg-white text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-extrabold flex items-center justify-center gap-3 tracking-tight mb-4">
-            <span>🎓</span><span className="text-[#E31E24]">Courses</span>
+          <h2 className="text-4xl md:text-5xl font-extrabold flex items-center justify-center gap-3 tracking-tight mb-4 text-slate-900">
+            <span>🎓</span> Training & <span className="text-[#E31E24]">Courses</span>
           </h2>
-          <p className="text-gray-400 text-sm md:text-base max-w-xl mx-auto font-normal">
+          <p className="text-slate-600 text-sm md:text-base max-w-xl mx-auto font-normal">
             Select an academy division block below to reveal nested professional syllabus tracks.
           </p>
         </div>
@@ -650,23 +647,39 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                 setActiveCategory(course.id);
                 window.scrollTo({ top: 0, behavior: 'instant' });
               }}
-              className="bg-[#111926]/60 border border-gray-800/60 rounded-xl p-6 flex items-start gap-4 relative group cursor-pointer transition-all duration-300 hover:bg-[#111926]/90 hover:border-gray-200/80 hover:shadow-[0_0_20px_rgba(255,255,255,0.15)]"
+              className={`bg-slate-50 hover:bg-white border-2 border-slate-200 rounded-2xl p-6 flex flex-col justify-between relative group cursor-pointer transition-all duration-300 shadow-md shadow-slate-200/60 hover:-translate-y-1.5 hover:shadow-2xl ${course.glowColor}`}
             >
-              <div className="w-14 h-14 rounded-full flex items-center justify-center text-2xl flex-shrink-0 border bg-white/5 border-white/10 shadow-md">
-                {course.emoji}
-              </div>
+              <div>
+                {/* Top Header: Badge + Gradient Icon */}
+                <div className="flex items-center justify-between mb-5">
+                  {/* Vibrant Gradient Icon Box */}
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl text-white shadow-md transition-transform duration-300 group-hover:scale-110 ${course.iconBg}`}>
+                    {course.emoji}
+                  </div>
 
-              <div className="flex-1 pr-6">
-                <h3 className="text-xl font-bold text-white mb-1 group-hover:text-[#E31E24] transition-colors">
+                  {/* Category Pill Tag */}
+                  <span className="text-[10px] font-extrabold tracking-wider uppercase text-slate-600 bg-white border border-slate-300 px-2.5 py-1 rounded-full shadow-xs">
+                    {course.badge}
+                  </span>
+                </div>
+
+                {/* Content */}
+                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#E31E24] transition-colors">
                   {course.title}
                 </h3>
-                <p className="text-gray-400 text-xs leading-relaxed font-normal">
+                <p className="text-slate-600 text-xs leading-relaxed font-normal mb-6">
                   {course.desc}
                 </p>
               </div>
 
-              <div className="absolute bottom-5 right-5 font-bold transition-transform duration-300 group-hover:translate-x-1 text-xs text-gray-500 group-hover:text-white">
-                Explore ➔
+              {/* Bottom Action Link */}
+              <div className="flex items-center justify-between border-t border-slate-200 pt-4">
+                <span className="text-[11px] font-bold text-slate-400 group-hover:text-slate-700 transition-colors">
+                  View Syllabus
+                </span>
+                <span className="text-xs font-extrabold text-slate-400 group-hover:text-[#E31E24] transition-all duration-300 group-hover:translate-x-1">
+                  Explore ➔
+                </span>
               </div>
             </div>
           ))}
