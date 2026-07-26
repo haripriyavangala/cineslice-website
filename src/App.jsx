@@ -9,7 +9,6 @@ import Hero from "./sections/Hero";
 import About from "./sections/About";
 import Courses from "./sections/Courses";
 import Achievements from "./sections/Achievements";
-import Training from "./sections/Training";
 import Contact from "./sections/Contact";
 
 export default function App() {
@@ -29,7 +28,6 @@ export default function App() {
           <About />
           <Courses activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
           <Achievements />
-          <Training />
           <Contact />
         </>
       ) : (

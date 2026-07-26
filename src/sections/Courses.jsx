@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 
+// Import illustrations from src/assets/portfolio/
+import designImg from '../assets/design.png';
+import videoImg from '../assets/Video-Production.png';
+import webdevImg from '../assets/web-development.png';
+import aiImg from '../assets/ai.png';
+import marketingImg from '../assets/digital-marketing.png';
+import startupImg from '../assets/startup.png';
+
 export default function Courses({ activeCategory, setActiveCategory }) {
   const [activeSubCourse, setActiveSubCourse] = useState(null);
   
@@ -27,6 +35,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Design. Create. Inspire.",
       heroDesc: "Master the art of visual communication and design thinking. Build stunning visuals, creative identities and user experiences that stand out.",
       emoji: "🎨",
+      image: designImg,
       iconBg: "bg-gradient-to-br from-pink-500 to-[#E31E24]",
       badge: "Visual & UI",
       glowColor: "hover:border-[#E31E24] hover:shadow-red-500/20",
@@ -69,6 +78,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Edit. Render. Captivate.",
       heroDesc: "Dive into world-class post-production loops. From cutting-edge social edits to high-fidelity audio design frameworks.",
       emoji: "🎬",
+      image: videoImg,
       iconBg: "bg-gradient-to-br from-amber-500 to-orange-600",
       badge: "Media & Post",
       glowColor: "hover:border-orange-500 hover:shadow-orange-500/20",
@@ -96,6 +106,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Code. Compile. Deploy.",
       heroDesc: "Engineered for creators wanting to ship scalable applications. Build responsive modern storefronts from raw logic blocks up to deployment.",
       emoji: "💻",
+      image: webdevImg,
       iconBg: "bg-gradient-to-br from-cyan-500 to-blue-600",
       badge: "Full-Stack & Code",
       glowColor: "hover:border-blue-500 hover:shadow-blue-500/20",
@@ -123,6 +134,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Automate. Prompt. Scale.",
       heroDesc: "Leverage generative machine modeling interfaces to amplify human output pipelines. Build operational systems with modern API models.",
       emoji: "🤖",
+      image: aiImg,
       iconBg: "bg-gradient-to-br from-emerald-500 to-teal-600",
       badge: "GenAI & Automation",
       glowColor: "hover:border-emerald-500 hover:shadow-emerald-500/20",
@@ -150,6 +162,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Reach. Engage. Convert.",
       heroDesc: "Deconstruct system algorithms to generate organic velocity across global platform layers. Master retention formulas and growth funnels.",
       emoji: "📈",
+      image: marketingImg,
       iconBg: "bg-gradient-to-br from-purple-500 to-indigo-600",
       badge: "Growth & Ads",
       glowColor: "hover:border-purple-500 hover:shadow-purple-500/20",
@@ -177,6 +190,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
       heroTitle: "Monetize. Pitch. Scale.",
       heroDesc: "Convert creative capability into corporate legal entities. Master client discovery channels, value pricing engines, and high-ticket pipeline structures.",
       emoji: "🚀",
+      image: startupImg,
       iconBg: "bg-gradient-to-br from-fuchsia-500 to-pink-600",
       badge: "Business & Scale",
       glowColor: "hover:border-pink-500 hover:shadow-pink-500/20",
@@ -264,26 +278,39 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   if (activeCategory && activeSubCourse) {
     const currentAcademy = categories[activeCategory];
     const subData = currentAcademy.items.find(i => i.id === activeSubCourse);
-
     if (subData) {
       return (
         <section className="py-12 bg-white text-slate-900 min-h-screen pt-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             
-            <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Home</button>
-              <span>➔</span>
-              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Courses</button>
-              <span>➔</span>
-              <button onClick={returnToAcademySection} className="hover:text-[#E31E24] transition-colors">{currentAcademy.title}</button>
-              <span>➔</span>
-              <span className="text-[#E31E24]">{subData.name}</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-500 mb-8 border-b border-slate-200 pb-4">
-              <button onClick={returnToCoursesGrid} className="hover:text-slate-900 flex items-center gap-1">⬅ Back to all Courses</button>
-              <span className="text-slate-300">|</span>
-              <button onClick={returnToAcademySection} className="hover:text-slate-900 flex items-center gap-1">⬅ Back to all {currentAcademy.title} Courses</button>
+            {/* TOP NAVIGATION BUTTONS */}
+            <div className="mb-8 border-b border-slate-200 pb-6">
+              <div className="flex flex-wrap items-center gap-4">
+                {/* Back to Current Course Category */}
+                <button
+                  onClick={returnToAcademySection}
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl
+                             bg-[#1E293B] hover:bg-[#0F172A]
+                             text-white font-semibold text-sm
+                             transition-all duration-200 shadow-sm hover:shadow-md"
+                >
+                  <span>←</span>
+                  <span>Back to {currentAcademy.title} Courses</span>
+                </button>
+                {/* Back to All Courses */}
+                <button
+                  onClick={returnToCoursesGrid}
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl
+                             bg-white hover:bg-slate-50
+                             text-slate-700 hover:text-slate-900
+                             font-semibold text-sm
+                             border border-slate-200
+                             transition-all duration-200 shadow-sm"
+                >
+                  <span>←</span>
+                  <span>Back to All Courses</span>
+                </button>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
@@ -298,7 +325,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   <p className="text-slate-600 text-sm leading-relaxed mb-6">
                     {subData.desc}
                   </p>
-
                   <div className="flex flex-wrap items-center gap-4 text-xs font-bold text-slate-700">
                     <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">👤 {subData.level}</span>
                     <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">🕒 {subData.duration}</span>
@@ -367,7 +393,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     ))}
                   </div>
                 </div>
-
               </div>
 
               <div className="space-y-6 lg:sticky lg:top-28">
@@ -381,13 +406,11 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                       40% OFF
                     </span>
                   </div>
-
                   <ul className="space-y-2.5 text-xs text-slate-600 font-medium border-t border-slate-100 pt-4 mb-6">
                     <li className="flex items-center gap-2">✔ <span className="text-slate-700">Lifetime access to course content</span></li>
                     <li className="flex items-center gap-2">✔ <span className="text-slate-700">Hands-on projects</span></li>
                     <li className="flex items-center gap-2">✔ <span className="text-slate-700">Certificate of completion</span></li>
                   </ul>
-
                   <button 
                     onClick={() => setIsModalOpen(true)}
                     className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-sm rounded-xl transition-all duration-300 shadow-lg shadow-[#E31E24]/20 tracking-wide uppercase mb-3"
@@ -398,7 +421,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   <p className="text-[10px] text-center text-slate-500 font-medium">
                     Have questions? <a href="tel:9392916626" className="text-[#E31E24] underline">Contact us</a>
                   </p>
-
                   <div className="mt-6 border-t border-slate-100 pt-4 space-y-3 text-xs">
                     <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Duration</span><span className="text-slate-800 font-bold">4 Weeks</span></div>
                     <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Language</span><span className="text-slate-800 font-bold">English + Telugu</span></div>
@@ -407,7 +429,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     <div className="flex justify-between items-center"><span className="text-slate-500 font-medium">Seats Left</span><span className="text-emerald-600 font-black">18 Seats</span></div>
                   </div>
                 </div>
-
                 <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
                   <h4 className="font-bold text-slate-900 mb-1">Need Help?</h4>
                   <p className="text-slate-500 text-[11px] leading-tight mb-3">Talk to our professional creative course advisors right now.</p>
@@ -421,9 +442,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </a>
                 </div>
               </div>
-
             </div>
-
           </div>
 
           {/* LIGHT MODAL POPUP */}
@@ -432,19 +451,16 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
                 
                 <button onClick={closeAndResetModal} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
-
                 {!isSubmitted ? (
                   <div>
                     <h2 className="text-xl sm:text-2xl font-black text-slate-900 mb-1">Enroll in {subData.name}</h2>
                     <p className="text-slate-500 text-xs mb-6">Please submit your info framework to activate student records processing.</p>
                     <hr className="border-slate-200 my-4" />
-
                     <form onSubmit={handleFormSubmit} className="space-y-4 text-xs">
                       <div>
                         <label className="block font-bold text-slate-700 mb-1">Full Name *</label>
                         <input type="text" name="fullName" required value={formData.fullName} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="John Doe" />
                       </div>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-slate-700 mb-1">Email *</label>
@@ -455,7 +471,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                           <input type="text" name="phone" required value={formData.phone} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="9392916626" />
                         </div>
                       </div>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-slate-700 mb-1">City *</label>
@@ -466,7 +481,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                           <input type="text" name="collegeCompany" value={formData.collegeCompany} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none" placeholder="Institution/Company name" />
                         </div>
                       </div>
-
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                           <label className="block font-bold text-slate-700 mb-1">Highest Qualification</label>
@@ -480,17 +494,14 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                           </select>
                         </div>
                       </div>
-
                       <div>
                         <label className="block font-bold text-slate-700 mb-1">Message (Optional)</label>
                         <textarea name="message" rows="2" value={formData.message} onChange={handleInputChange} className="w-full bg-slate-50 border border-slate-200 focus:border-[#E31E24] rounded-lg p-3 text-slate-900 outline-none resize-none" placeholder="Any specific targets?" />
                       </div>
-
                       <div className="flex items-center gap-2 pt-2">
                         <input type="checkbox" id="agreeUpdates" name="agreeUpdates" checked={formData.agreeUpdates} onChange={handleInputChange} className="accent-[#E31E24] w-4 h-4 cursor-pointer" />
                         <label htmlFor="agreeUpdates" className="text-slate-600 font-medium cursor-pointer select-none">I agree to receive course updates and training alerts</label>
                       </div>
-
                       <button type="submit" className="w-full text-center py-3.5 bg-[#E31E24] hover:bg-[#b8151a] text-white font-black text-xs uppercase tracking-wider rounded-xl transition-all duration-200 mt-4 shadow-md">
                         Proceed to Registration ➔
                       </button>
@@ -525,11 +536,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     </div>
                   </div>
                 )}
-
               </div>
             </div>
           )}
-
         </section>
       );
     }
@@ -541,39 +550,62 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   if (activeCategory && categories[activeCategory]) {
     const current = categories[activeCategory];
     return (
-      <section className="py-12 bg-white text-slate-900 min-h-screen pt-28">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          
-          <div className="mb-8 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">
-            <button onClick={returnToCoursesGrid} className="hover:text-slate-900 transition-colors">Home</button>
-            <span>➔</span>
-            <span className="text-[#E31E24]">{current.title} Academy</span>
+      <section className="bg-white min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8">
+        <div className="max-w-7xl mx-auto">
+          {/* BACK BUTTON */}
+          <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 pb-6 mb-8">
+            <button
+              onClick={returnToCoursesGrid}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white text-slate-700 font-semibold text-sm border border-slate-200 hover:bg-slate-50 transition-all"
+            >
+              ← Back to All Courses
+            </button>
           </div>
 
-          <div className="bg-slate-50 border border-slate-300 rounded-3xl p-8 md:p-14 flex flex-col md:flex-row justify-between items-start md:items-center gap-8 mb-16 shadow-md">
-            <div className="max-w-2xl">
-              <span className="inline-block bg-white text-slate-700 font-bold text-xs px-4 py-1.5 rounded-full border border-slate-200 tracking-wide mb-4 shadow-sm">
-                {current.emoji} Academy Block
-              </span>
-              <h1 className="text-4xl md:text-6xl font-black mb-4 tracking-tight text-slate-900 leading-none">
-                {current.heroTitle}
-              </h1>
-              <p className="text-slate-600 text-sm md:text-base leading-relaxed font-normal">
-                {current.heroDesc}
-              </p>
+          {/* ACADEMY BANNER */}
+          <div className="bg-slate-50/60 border border-slate-200 rounded-3xl p-8 md:p-12 mb-14 shadow-sm">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
+              {/* LEFT SIDE - CONTENT */}
+              <div className="md:col-span-8 text-center md:text-left">
+                <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-50 text-[#E31E24] border border-red-100 mb-5">
+                  <span>{current.emoji}</span>
+                  {current.title} Academy
+                </span>
+                <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight leading-tight mb-4">
+                  {current.heroTitle}
+                </h1>
+                <p className="text-slate-600 text-sm md:text-base leading-relaxed max-w-2xl">
+                  {current.heroDesc}
+                </p>
+              </div>
+
+              {/* RIGHT SIDE - ILLUSTRATION */}
+              <div className="md:col-span-4 flex justify-center items-center">
+                <img
+                  src={current.image}
+                  alt={`${current.title} illustration`}
+                  className="w-full max-w-[280px] h-auto object-contain"
+                />
+              </div>
             </div>
           </div>
 
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900">
-              Our <span className="text-[#E31E24]">{current.title}</span> Courses
+          {/* COURSES HEADING */}
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-slate-900">
+              Our{" "}
+              <span className="text-[#E31E24]">
+                {current.title}
+              </span>{" "}
+              Courses
             </h2>
           </div>
 
+          {/* SUB COURSES */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {current.items.map((sub, index) => (
-              <div 
-                key={index} 
+              <div
+                key={index}
                 className="bg-slate-50 border border-slate-300 rounded-2xl p-6 flex flex-col justify-between min-h-[260px] relative transition-all duration-300 hover:border-[#E31E24] hover:shadow-xl group shadow-sm"
               >
                 <div>
@@ -584,21 +616,22 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     {sub.name}
                   </h3>
                 </div>
-
                 <div>
                   <div className="flex items-center gap-2 mb-4">
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 border border-emerald-200 px-2.5 py-0.5 rounded-md">
-                      • {sub.level.split(' ')[0]}
+                      • {sub.level.split(" ")[0]}
                     </span>
                     <span className="text-[10px] font-medium text-slate-500">
-                      {sub.duration.split(' ')[0]} Wks
+                      {sub.duration}
                     </span>
                   </div>
-
-                  <button 
+                  <button
                     onClick={() => {
                       setActiveSubCourse(sub.id);
-                      window.scrollTo({ top: 0, behavior: 'instant' });
+                      window.scrollTo({
+                        top: 0,
+                        behavior: "instant",
+                      });
                     }}
                     className="w-full text-center py-2 bg-white hover:bg-[#E31E24] border border-slate-200 hover:border-transparent text-slate-700 hover:text-white text-xs font-bold rounded-xl transition-all duration-300 shadow-sm"
                   >
@@ -608,16 +641,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               </div>
             ))}
           </div>
-
-          <div className="mt-16 text-center">
-            <button 
-              onClick={returnToCoursesGrid}
-              className="text-xs font-bold text-slate-500 hover:text-slate-900 border-b border-dashed border-slate-400 hover:border-slate-900 pb-1 transition-all duration-200"
-            >
-              ⬅ Back to all Courses
-            </button>
-          </div>
-
         </div>
       </section>
     );
@@ -635,7 +658,7 @@ export default function Courses({ activeCategory, setActiveCategory }) {
             <span>🎓</span> Training & <span className="text-[#E31E24]">Courses</span>
           </h2>
           <p className="text-slate-600 text-sm md:text-base max-w-xl mx-auto font-normal">
-            Select an academy division block below to reveal nested professional syllabus tracks.
+            Build practical skills through structured courses and industry-focused training programs.
           </p>
         </div>
 
@@ -656,13 +679,11 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl text-white shadow-md transition-transform duration-300 group-hover:scale-110 ${course.iconBg}`}>
                     {course.emoji}
                   </div>
-
                   {/* Category Pill Tag */}
                   <span className="text-[10px] font-extrabold tracking-wider uppercase text-slate-600 bg-white border border-slate-300 px-2.5 py-1 rounded-full shadow-xs">
                     {course.badge}
                   </span>
                 </div>
-
                 {/* Content */}
                 <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#E31E24] transition-colors">
                   {course.title}
@@ -671,7 +692,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   {course.desc}
                 </p>
               </div>
-
               {/* Bottom Action Link */}
               <div className="flex items-center justify-between border-t border-slate-200 pt-4">
                 <span className="text-[11px] font-bold text-slate-400 group-hover:text-slate-700 transition-colors">
@@ -684,7 +704,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

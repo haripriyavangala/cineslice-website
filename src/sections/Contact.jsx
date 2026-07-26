@@ -1,4 +1,5 @@
 import React from 'react';
+import emailImage from "../assets/email.png";
 
 export default function Contact() {
   const emailAddress = "Cineslice1@gmail.com";
@@ -92,37 +93,11 @@ export default function Contact() {
           <div className="w-full max-w-sm relative flex flex-col items-center">
             
             {/* SVG Paper Plane and Envelope Vector */}
-            <svg className="w-full h-auto text-blue-500" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-              {/* Background Glow */}
-              <circle cx="200" cy="150" r="120" fill="#3B82F6" fillOpacity="0.05" />
-              
-              {/* Plant Pots */}
-              <path d="M70 250 H120 L110 280 H80 Z" fill="#3B82F6" opacity="0.8" />
-              <path d="M290 250 H340 L330 280 H300 Z" fill="#3B82F6" opacity="0.8" />
-              <path d="M75 220 Q60 200 80 180 Q95 210 95 250" stroke="#10B981" strokeWidth="4" strokeLinecap="round" fill="none" />
-              <path d="M310 220 Q290 190 320 170 Q335 200 325 250" stroke="#10B981" strokeWidth="4" strokeLinecap="round" fill="none" />
-
-              {/* Envelope Body */}
-              <rect x="100" y="120" width="200" height="130" rx="12" fill="#3B82F6" />
-              
-              {/* Letter Inside */}
-              <rect x="120" y="80" width="160" height="100" rx="8" fill="#FFFFFF" stroke="#E2E8F0" strokeWidth="2" />
-              <line x1="140" y1="105" x2="240" y2="105" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-              <line x1="140" y1="120" x2="220" y2="120" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-              <line x1="140" y1="135" x2="200" y2="135" stroke="#CBD5E1" strokeWidth="4" strokeLinecap="round" />
-
-              {/* Envelope Flap Fold */}
-              <path d="M100 120 L200 185 L300 120" stroke="#60A5FA" strokeWidth="6" strokeLinejoin="round" fill="#60A5FA" fillOpacity="0.4" />
-
-              {/* Dotted Trail */}
-              <path d="M230 110 Q280 80 320 40" stroke="#94A3B8" strokeWidth="2" strokeDasharray="4 4" fill="none" />
-
-              {/* Paper Airplane */}
-              <g transform="translate(300,20) rotate(-10)">
-                <path d="M0 25 L45 0 L25 45 L18 28 Z" fill="#60A5FA" />
-                <path d="M45 0 L18 28 L40 32 Z" fill="#3B82F6" />
-              </g>
-            </svg>
+            <img
+              src={emailImage}
+              alt="Contact Cineslice"
+              className="w-full h-auto object-contain"
+            />
 
           </div>
 

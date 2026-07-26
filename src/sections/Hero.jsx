@@ -1,14 +1,8 @@
 import React from 'react';
 import AnimatedCounter from '../components/AnimatedCounter';
+import heroIllustration from '../assets/home.png';
 
 export default function Hero() {
-  // -------------------------------------------------------------
-  // DYNAMIC ILLUSTRATION PATH:
-  // Change this path whenever you want to swap the right-side graphic!
-  // You can put your image in /public/hero-illustration.png or use an asset path.
-  // -------------------------------------------------------------
-  const heroIllustration = "/hero-illustration.png"; 
-
   const stats = [
     { 
       value: 1000, 
@@ -63,13 +57,13 @@ export default function Hero() {
   return (
     <section 
       id="home" 
-      className="relative min-h-screen bg-white text-slate-900 pt-28 pb-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-between overflow-hidden"
+      className="relative bg-white text-slate-900 pt-6 pb-12 px-4 sm:px-6 lg:px-8 flex flex-col justify-between overflow-hidden"
     >
       {/* Subtle Background Glow */}
       <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-red-50/50 rounded-full blur-[160px] pointer-events-none" />
 
       {/* TWO-COLUMN MAIN HERO CONTENT */}
-      <div className="max-w-7xl mx-auto w-full my-auto relative z-10 pt-4">
+      <div className="max-w-7xl mx-auto w-full relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           
           {/* LEFT COLUMN: TEXT CONTENT & CTAS */}
@@ -84,8 +78,9 @@ export default function Hero() {
             {/* Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.12] text-slate-900">
               Building India's Future <br />
-              <span className="text-[#E31E24]">Through</span> <br />
-              <span className="text-[#E31E24]">Skills, Innovation & Opportunity</span>
+              <span className="text-slate-900">
+                Through Skills, Innovation & Opportunity
+              </span>
             </h1>
 
             {/* Subtitle Paragraph */}
@@ -117,20 +112,14 @@ export default function Hero() {
 
           </div>
 
-          {/* RIGHT COLUMN: DYNAMIC ILLUSTRATION */}
+          {/* RIGHT COLUMN: LOCAL ILLUSTRATION */}
           <div className="lg:col-span-5 flex justify-center items-center relative">
-            {/* Subtle background circle shape behind image */}
             <div className="absolute inset-0 bg-gradient-to-tr from-red-100/40 to-indigo-50/40 rounded-full blur-2xl -z-10 scale-95" />
             
             <img 
               src={heroIllustration} 
               alt="Cineslice Learning & Innovation" 
               className="w-full max-w-lg lg:max-w-none h-auto object-contain transition-all duration-300 drop-shadow-sm hover:scale-[1.02]"
-              onError={(e) => {
-                // SVG placeholder if image is missing from public folder
-                e.target.onerror = null;
-                e.target.src = "https://illustrations.popsy.co/red/work-from-home.svg";
-              }}
             />
           </div>
 
