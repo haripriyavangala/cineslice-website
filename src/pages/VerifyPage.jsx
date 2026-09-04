@@ -14,7 +14,7 @@ export default function VerifyCertificate() {
     setRecord(null);
 
     try {
-      const response = await fetch(`http://localhost:5000/api/verify/${cleanId}`);
+      const response = await fetch(`https://cineslice-backend.vercel.app/api/verify/${cleanId}`);
       const data = await response.json();
 
       if (response.ok && data.success) {
