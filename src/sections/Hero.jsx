@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import AnimatedCounter from '../components/AnimatedCounter';
 import heroIllustration from '../assets/home.png';
 
@@ -91,24 +92,23 @@ export default function Hero() {
             </p>
 
             {/* Action Buttons */}
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#courses"
-                onClick={(e) => handleScroll(e, 'courses')}
-                className="px-7 py-3 bg-[#E31E24] hover:bg-[#c2181d] text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-md shadow-[#E31E24]/20 hover:scale-105 flex items-center gap-2"
-              >
-                <span>Explore Programs</span>
-                <span className="text-xs">❯</span>
-              </a>
-              <a
-                href="#contact"
-                onClick={(e) => handleScroll(e, 'contact')}
-                className="px-7 py-3 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm rounded-xl border border-slate-200 transition-all duration-200 hover:scale-105 flex items-center gap-2"
-              >
-                <span>Partner With Us</span>
-                <span className="text-xs">❯</span>
-              </a>
-            </div>
+<div className="flex flex-wrap items-center gap-4 pt-2">
+  <Link
+    to="/courses"
+    className="px-7 py-3 bg-[#E31E24] hover:bg-[#c2181d] text-white font-bold text-sm rounded-xl transition-all duration-200 shadow-md shadow-[#E31E24]/20 hover:scale-105 flex items-center gap-2"
+  >
+    <span>Explore Programs</span>
+    <span className="text-xs">❯</span>
+  </Link>
+  
+  <Link
+    to="/contact"
+    className="px-7 py-3 bg-slate-50 hover:bg-slate-100 text-slate-800 font-semibold text-sm rounded-xl border border-slate-200 transition-all duration-200 hover:scale-105 flex items-center gap-2"
+  >
+    <span>Partner With Us</span>
+    <span className="text-xs">❯</span>
+  </Link>
+</div>
 
           </div>
 
