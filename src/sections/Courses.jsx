@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-
 // Import illustrations from src/assets/portfolio/
 import designImg from '../assets/design.png';
 import videoImg from '../assets/Video-Production.png';
@@ -8,9 +7,14 @@ import aiImg from '../assets/ai.png';
 import marketingImg from '../assets/digital-marketing.png';
 import startupImg from '../assets/startup.png';
 
-export default function Courses({ activeCategory, setActiveCategory }) {
+export default function Courses({ activeCategory: externalCategory, setActiveCategory: externalSetCategory }) {
+  // Local fallback state to ensure clicks work even if parent props aren't passed
+  const [internalCategory, setInternalCategory] = useState(null);
   const [activeSubCourse, setActiveSubCourse] = useState(null);
   
+  const activeCategory = externalCategory !== undefined ? externalCategory : internalCategory;
+  const setActiveCategory = externalSetCategory || setInternalCategory;
+
   // Modal State
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -275,44 +279,31 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   // ==========================================
   // VIEW 3: SUB-COURSE DETAILED PAGE
   // ==========================================
-  if (activeCategory && activeSubCourse) {
+  if (activeCategory && activeSubCourse && categories[activeCategory]) {
     const currentAcademy = categories[activeCategory];
     const subData = currentAcademy.items.find(i => i.id === activeSubCourse);
     if (subData) {
       return (
         <section className="py-12 bg-white text-slate-900 min-h-screen pt-28">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            
-            {/* TOP NAVIGATION BUTTONS */}
             <div className="mb-8 border-b border-slate-200 pb-6">
               <div className="flex flex-wrap items-center gap-4">
-                {/* Back to Current Course Category */}
                 <button
                   onClick={returnToAcademySection}
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl
-                             bg-[#1E293B] hover:bg-[#0F172A]
-                             text-white font-semibold text-sm
-                             transition-all duration-200 shadow-sm hover:shadow-md"
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-[#1E293B] hover:bg-[#0F172A] text-white font-semibold text-sm transition-all duration-200 shadow-sm hover:shadow-md"
                 >
                   <span>←</span>
                   <span>Back to {currentAcademy.title} Courses</span>
                 </button>
-                {/* Back to All Courses */}
                 <button
                   onClick={returnToCoursesGrid}
-                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl
-                             bg-white hover:bg-slate-50
-                             text-slate-700 hover:text-slate-900
-                             font-semibold text-sm
-                             border border-slate-200
-                             transition-all duration-200 shadow-sm"
+                  className="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 text-slate-700 hover:text-slate-900 font-semibold text-sm border border-slate-200 transition-all duration-200 shadow-sm"
                 >
                   <span>←</span>
                   <span>Back to All Courses</span>
                 </button>
               </div>
             </div>
-
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
               <div className="lg:col-span-2 space-y-10">
                 <div className="bg-slate-50 border border-slate-300 rounded-2xl p-6 sm:p-8 relative overflow-hidden shadow-md">
@@ -332,7 +323,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     <span className="flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-sm">📜 Certificate Included</span>
                   </div>
                 </div>
-
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4 flex items-center gap-2">
                     <span className="text-[#E31E24]">✓</span> What you'll learn
@@ -346,7 +336,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     ))}
                   </div>
                 </div>
-
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Tools you'll master</h3>
                   <div className="flex flex-wrap gap-3">
@@ -358,7 +347,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     ))}
                   </div>
                 </div>
-
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Projects you'll build</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -370,7 +358,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     ))}
                   </div>
                 </div>
-
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Career opportunities</h3>
                   <div className="flex flex-wrap gap-2">
@@ -381,7 +368,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     ))}
                   </div>
                 </div>
-
                 <div>
                   <h3 className="text-lg font-black tracking-tight text-slate-900 mb-4">Course highlights</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -394,11 +380,9 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   </div>
                 </div>
               </div>
-
               <div className="space-y-6 lg:sticky lg:top-28">
                 <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-xl">
                   <span className="text-xs font-bold text-slate-400 uppercase tracking-wider block mb-1">Course Fee</span>
-                  
                   <div className="flex items-baseline gap-3 mb-4">
                     <span className="text-3xl font-black text-slate-900">₹2,999</span>
                     <span className="text-sm font-medium text-slate-400 line-through">₹4,999</span>
@@ -417,7 +401,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   >
                     Enroll Now ➔
                   </button>
-                  
                   <p className="text-[10px] text-center text-slate-500 font-medium">
                     Have questions? <a href="tel:9392916626" className="text-[#E31E24] underline">Contact us</a>
                   </p>
@@ -449,7 +432,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
           {isModalOpen && (
             <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-[999] overflow-y-auto">
               <div className="bg-white border border-slate-200 rounded-2xl max-w-lg w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto shadow-2xl">
-                
                 <button onClick={closeAndResetModal} className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
                 {!isSubmitted ? (
                   <div>
@@ -514,7 +496,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                     <p className="text-slate-600 text-sm max-w-xs mx-auto leading-relaxed">
                       Your registration record has been received. Our professional advisor will contact you within 24 hours.
                     </p>
-                    
                     <div className="flex flex-col gap-2 pt-4 max-w-xs mx-auto">
                       <a 
                         href={`https://wa.me/9392916626?text=Hi%20Cineslice,%20I%20just%20registered%20for%20the%20${encodeURIComponent(subData.name)}%20course.`}
@@ -552,7 +533,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
     return (
       <section className="bg-white min-h-screen pt-28 pb-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
-          {/* BACK BUTTON */}
           <div className="flex flex-wrap items-center gap-4 border-b border-slate-100 pb-6 mb-8">
             <button
               onClick={returnToCoursesGrid}
@@ -561,11 +541,8 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               ← Back to All Courses
             </button>
           </div>
-
-          {/* ACADEMY BANNER */}
           <div className="bg-slate-50/60 border border-slate-200 rounded-3xl p-8 md:p-12 mb-14 shadow-sm">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-center">
-              {/* LEFT SIDE - CONTENT */}
               <div className="md:col-span-8 text-center md:text-left">
                 <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-50 text-[#E31E24] border border-red-100 mb-5">
                   <span>{current.emoji}</span>
@@ -578,8 +555,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   {current.heroDesc}
                 </p>
               </div>
-
-              {/* RIGHT SIDE - ILLUSTRATION */}
               <div className="md:col-span-4 flex justify-center items-center">
                 <img
                   src={current.image}
@@ -589,8 +564,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               </div>
             </div>
           </div>
-
-          {/* COURSES HEADING */}
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-black text-slate-900">
               Our{" "}
@@ -600,8 +573,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               Courses
             </h2>
           </div>
-
-          {/* SUB COURSES */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
             {current.items.map((sub, index) => (
               <div
@@ -652,7 +623,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
   return (
     <section id="courses" className="py-24 bg-white text-slate-900">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-extrabold flex items-center justify-center gap-3 tracking-tight mb-4 text-slate-900">
             <span>🎓</span> Training & <span className="text-[#E31E24]">Courses</span>
@@ -661,7 +631,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
             Build practical skills through structured courses and industry-focused training programs.
           </p>
         </div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl mx-auto">
           {categoryList.map((course) => (
             <div 
@@ -673,18 +642,14 @@ export default function Courses({ activeCategory, setActiveCategory }) {
               className={`bg-slate-50 hover:bg-white border-2 border-slate-200 rounded-2xl p-6 flex flex-col justify-between relative group cursor-pointer transition-all duration-300 shadow-md shadow-slate-200/60 hover:-translate-y-1.5 hover:shadow-2xl ${course.glowColor}`}
             >
               <div>
-                {/* Top Header: Badge + Gradient Icon */}
                 <div className="flex items-center justify-between mb-5">
-                  {/* Vibrant Gradient Icon Box */}
                   <div className={`w-12 h-12 rounded-xl flex items-center justify-center text-xl text-white shadow-md transition-transform duration-300 group-hover:scale-110 ${course.iconBg}`}>
                     {course.emoji}
                   </div>
-                  {/* Category Pill Tag */}
                   <span className="text-[10px] font-extrabold tracking-wider uppercase text-slate-600 bg-white border border-slate-300 px-2.5 py-1 rounded-full shadow-xs">
                     {course.badge}
                   </span>
                 </div>
-                {/* Content */}
                 <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#E31E24] transition-colors">
                   {course.title}
                 </h3>
@@ -692,7 +657,6 @@ export default function Courses({ activeCategory, setActiveCategory }) {
                   {course.desc}
                 </p>
               </div>
-              {/* Bottom Action Link */}
               <div className="flex items-center justify-between border-t border-slate-200 pt-4">
                 <span className="text-[11px] font-bold text-slate-400 group-hover:text-slate-700 transition-colors">
                   View Syllabus

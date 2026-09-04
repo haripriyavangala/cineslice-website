@@ -23,6 +23,12 @@ export default function Footer({ setActiveCategory }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // Common animated underline classes
+  const linkUnderlineStyle = 
+    `relative inline-block transition-colors duration-200 
+     after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-full after:h-[2px] after:bg-[#E31E24] 
+     after:scale-x-0 hover:after:scale-x-100 after:transition-transform after:duration-300 after:origin-left`;
+
   return (
     <footer className="bg-[#121214] text-slate-300 pt-16 pb-8 border-t border-slate-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,10 +38,10 @@ export default function Footer({ setActiveCategory }) {
           
           {/* COLUMN 1: BRANDING & SOCIALS */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="flex items-center gap-3 cursor-pointer" onClick={() => handleNavClick('hero')}>
+            <div className="flex items-center gap-3 cursor-pointer group w-fit" onClick={() => handleNavClick('hero')}>
               <img src={logoImg} alt="Cineslice Logo" className="h-16 md:h-16 w-auto object-contain" />
               <div>
-                <h3 className="text-2xl font-black text-white tracking-wider leading-none">CINESLICE</h3>
+                <h3 className={`text-2xl font-black text-white tracking-wider leading-none ${linkUnderlineStyle}`}>CINESLICE</h3>
                 <p className="text-[10px] font-bold text-slate-400 tracking-widest uppercase mt-1">EXPECT MORE EARN MORE</p>
               </div>
             </div>
@@ -78,7 +84,8 @@ export default function Footer({ setActiveCategory }) {
               ].map((course, idx) => (
                 <li key={idx}>
                   <button onClick={() => handleCourseClick(course.id)} className="hover:text-white transition-colors flex items-center gap-2 group text-left">
-                    <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> {course.name}
+                    <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> 
+                    <span className={linkUnderlineStyle}>{course.name}</span>
                   </button>
                 </li>
               ))}
@@ -92,36 +99,21 @@ export default function Footer({ setActiveCategory }) {
               <div className="w-8 h-1 bg-[#E31E24] rounded-full mt-2" />
             </div>
             <ul className="space-y-3 text-sm font-medium text-slate-400">
-              <li>
-                <button onClick={() => handleNavClick('hero')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> Home
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNavClick('about')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> About Us
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNavClick('courses')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> Courses & Training
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNavClick('achievements')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> Achievements
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNavClick('contact')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> Contact
-                </button>
-              </li>
-              <li>
-                <button onClick={() => handleNavClick('courses')} className="hover:text-white transition-colors flex items-center gap-2 group">
-                  <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> Enroll Now
-                </button>
-              </li>
+              {[
+                { label: 'Home', section: 'hero' },
+                { label: 'About Us', section: 'about' },
+                { label: 'Courses & Training', section: 'courses' },
+                { label: 'Achievements', section: 'achievements' },
+                { label: 'Contact', section: 'contact' },
+                { label: 'Enroll Now', section: 'courses' }
+              ].map((item, idx) => (
+                <li key={idx}>
+                  <button onClick={() => handleNavClick(item.section)} className="hover:text-white transition-colors flex items-center gap-2 group">
+                    <span className="text-slate-500 group-hover:text-[#E31E24] transition-colors">&gt;</span> 
+                    <span className={linkUnderlineStyle}>{item.label}</span>
+                  </button>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -143,7 +135,7 @@ export default function Footer({ setActiveCategory }) {
                 <svg className="w-5 h-5 text-[#E31E24] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
-                <a href="mailto:Cineslice1@gmail.com" className="hover:text-white transition-colors">
+                <a href="mailto:Cineslice1@gmail.com" className={`hover:text-white ${linkUnderlineStyle}`}>
                   Cineslice1@gmail.com
                 </a>
               </li>
@@ -157,9 +149,9 @@ export default function Footer({ setActiveCategory }) {
           <p>© 2026 Cineslice. All rights reserved.</p>
 
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
+            <a href="#" className={`hover:text-white ${linkUnderlineStyle}`}>Privacy Policy</a>
             <span className="text-slate-700">|</span>
-            <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
+            <a href="#" className={`hover:text-white ${linkUnderlineStyle}`}>Terms of Service</a>
           </div>
 
           {/* Back to top button */}

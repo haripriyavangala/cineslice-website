@@ -1,43 +1,36 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Routes, Route } from 'react-router-dom';
 
-// Core layout UI components
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
 
-// Layout Sections
-import Hero from "./sections/Hero";
-import About from "./sections/About";
-import Courses from "./sections/Courses";
-import Achievements from "./sections/Achievements";
-import Contact from "./sections/Contact";
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import CoursesPage from './pages/CoursesPage';
+import AchievementsPage from './pages/AchievementsPage';
+import ContactPage from './pages/ContactPage';
+import CategoryPage from './pages/CategoryPage';
+import CourseDetailPage from './pages/CourseDetailPage';
+import VerifyPage from './pages/VerifyPage';
 
 export default function App() {
-  // Global state to track if a sub-academy page is active
-  const [activeCategory, setActiveCategory] = useState(null);
-
   return (
-    <div className="bg-white min-h-screen antialiased text-slate-900">
-      {/* 1. Navbar ALWAYS stays visible at the top */}
-      <Navbar setActiveCategory={setActiveCategory} />
+    <div className="min-h-screen flex flex-col justify-between bg-white">
+      <Navbar />
+      
+      <main className="flex-grow">
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<AboutPage />} />
+          <Route path="/courses" element={<CoursesPage />} />
+          <Route path="/courses/:categoryId" element={<CategoryPage />} />
+          <Route path="/courses/:categoryId/:courseId" element={<CourseDetailPage />} />
+          <Route path="/achievements" element={<AchievementsPage />} />
+          <Route path="/contact" element={<ContactPage />} />
+          <Route path="/verify" element={<VerifyPage />} />
+        </Routes>
+      </main>
 
-      {/* 2. Conditional Section Router Logic */}
-      {activeCategory === null ? (
-        <>
-          {/* Default Home Page Grid Flow */}
-          <Hero />
-          <About />
-          <Courses activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
-          <Achievements />
-          <Contact />
-        </>
-      ) : (
-        <>
-          {/* Clean Sub-Courses Page Only */}
-          <Courses activeCategory={activeCategory} setActiveCategory={setActiveCategory} />
-        </>
-      )}
-
-      {/* 3. Footer appears cleanly at the base of both views */}
       <Footer />
     </div>
   );
